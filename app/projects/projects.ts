@@ -111,8 +111,8 @@ export const projects: Project[] = [
     metrics: [
       { label: "Status",         value: "Live since May 2026"   },
       { label: "Municipalities", value: "213 profiles"          },
-      { label: "Data series",    value: "42, with CSV and JSON" },
-      { label: "Tests",          value: "1,100+ in CI"          },
+      { label: "Data series",    value: "42 series, CSV and JSON" },
+      { label: "Tests",          value: "1,100+ tests in CI"   },
     ],
     screenshots: [
       { src: "/screenshots/sa-data-hub/home.png",         alt: "SA Data Hub homepage with the latest inflation, unemployment, GDP, repo rate and fuel figures", label: "Homepage" },
