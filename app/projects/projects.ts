@@ -140,6 +140,46 @@ export const projects: Project[] = [
     ],
   },
 
+  // ── Ward population estimates (merge only after the project launches) ──────
+  {
+    slug: "ward-population-estimates",
+    title: "Ward Population Estimates",
+    description:
+      "Estimates of the 2022 population of South Africa's 4,468 wards from open building footprints, each with a prediction interval, compared with Stats SA's ward estimates. An independent project, not official statistics.",
+    longDesc:
+      "Started in November 2026. The model learns from buildings mapped in satellite images, and it is tested on areas it has not seen, because nearby wards look alike and a random split would flatter the result.",
+    fullDesc:
+      "South Africa's wards are small, and population figures at that level are hard to come by. This project asks how close a model can get using open data on buildings.\n\nThe pipeline starts from Google Open Buildings, processed in Google Earth Engine. It builds features for each ward, fits baselines and a model, and compares the estimates with Stats SA's ward figures. Cross-validation holds out whole areas instead of random wards.\n\nEvery estimate comes with a prediction interval from grouped split-conformal prediction. The interval matters as much as the number: some wards are much harder to estimate than others, and a single figure would hide that.\n\nThese are model estimates by a student. They do not replace the census or Stats SA's published figures.",
+    tags: ["Python", "pandas", "scikit-learn", "Google Earth Engine", "Spatial Cross-Validation", "Conformal Prediction"],
+    github: null,
+    live: null,
+    status: "building",
+    featured: true,
+    expandable: true,
+    accentColor: "rgba(245, 158, 11, 0.10)",
+    icon: "🏘️",
+    goals:
+      "Publish an open, reproducible estimate of 2022 population for every ward, and show how uncertain each one is.",
+    features: [
+      "All 4,468 wards",
+      "Building footprints from Google Open Buildings, processed in Google Earth Engine",
+      "Spatial cross-validation that holds out whole areas",
+      "Prediction intervals from grouped split-conformal prediction",
+      "Compared with Stats SA ward estimates",
+    ],
+    metrics: [
+      { label: "Type",     value: "Independent project" },
+      { label: "Coverage", value: "4,468 wards"         },
+      { label: "Year",     value: "2022 population"     },
+    ],
+    dateAdded: "2026-12-22",
+    seo: {
+      title: "Ward Population Estimates for South Africa from Building Data",
+      description:
+        "Ubayd Hattas estimates the 2022 population of South Africa's 4,468 wards from open building footprints, with a prediction interval for each ward.",
+    },
+  },
+
   // ── Kwaai (pre-launch, with Jaswin Chinthala) ──────────────────────────────
   {
     slug: "kwaai",
