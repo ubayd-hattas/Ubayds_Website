@@ -161,7 +161,7 @@ const skillGroups: SkillGroup[] = [
       },
       {
         name: "Recharts",
-        evidence: "Interactive visualisations on SA Data Hub dashboards and explorers.",
+        evidence: "Interactive charts on SA Data Hub topic pages and explainers.",
       },
       {
         name: "Streamlit",
