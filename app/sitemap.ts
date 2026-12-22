@@ -1,12 +1,17 @@
 import { MetadataRoute } from "next";
 import { publishedPostsMeta } from "./blog/posts";
-import { sitemapProjects } from "./projects/projects";
+import { publicProjects, sitemapProjects } from "./projects/projects";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://ubayd.me";
   // Site-wide content refresh (portfolio repositioning + new project).
   // Static dates are intentional — not regenerated on every build.
   const siteRefresh = new Date("2026-09-13");
+
+  // The /projects page shows every public project, so its date follows the newest one.
+  const latestProjectUpdate = new Date(
+    Math.max(...publicProjects.map((p) => Date.parse(p.lastUpdated ?? p.dateAdded)))
+  );
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -23,19 +28,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${baseUrl}/education`,
-      lastModified: siteRefresh,
+      lastModified: new Date("2026-10-25"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
       url: `${baseUrl}/projects`,
-      lastModified: siteRefresh,
+      lastModified: latestProjectUpdate,
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
       url: `${baseUrl}/skills`,
-      lastModified: siteRefresh,
+      lastModified: new Date("2026-11-10"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
