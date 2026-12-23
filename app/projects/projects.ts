@@ -82,9 +82,9 @@ export const projects: Project[] = [
     description:
       "South Africa's official statistics in plain English, with every figure traced to the release it came from. Census 2011 and 2022 for all 213 municipalities, the 2026 local election results, release explainers and open CSV and JSON for every series.",
     longDesc:
-      "Live at sadatahub.tech since May 2026. Figures come from Stats SA, the Reserve Bank, SAPS, the Department of Basic Education and the IEC. The build fails if a displayed figure is missing its source, release date or checked date, and corrections are logged publicly.",
+      "Live at sadatahub.tech since May 2026. Figures come from Stats SA, the Reserve Bank, SAPS, the Department of Basic Education, the IEC and the fuel price schedules of the Department of Mineral and Petroleum Resources. The build fails if a displayed figure is missing its source, release date or checked date, and corrections are logged publicly.",
     fullDesc:
-      "SA Data Hub explains South Africa's official numbers where people live. Each of the 213 municipalities has a profile with Census 2011 and 2022 on the same boundaries, the 2026 local election results, and comparisons with its province and similar places. Municipality pages bring most of the site's search traffic.\n\nEvery statistic links to a series page with all its values, a citation, and CSV and JSON downloads. Release explainers cover what changed in a new CPI or labour force release, using the source's own breakdown. A release calendar lists the next dates, each taken from a release the site holds.\n\nThe rule the site is built around: a figure that cannot be traced to a held release is not shown. A check in the build enforces it, and withheld figures are recorded with the reason. Corrections go on a public log.\n\nData is entered by hand from releases I download. An automated updater and a PostgreSQL migration were both built and tested, then paused: the site makes no automated requests to Stats SA, and production reads JSON files at build time. CI runs the type-check, lint, 540 unit tests, dataset validation and a full build on every pull request.",
+      "SA Data Hub explains South Africa's official numbers where people live. Each of the 213 municipalities has a profile with Census 2011 and 2022 on the same boundaries, the 2026 local election results, and comparisons with its province and similar places. Municipality pages bring most of the site's search traffic.\n\nEvery statistic links to a series page with all its values, a citation, and CSV and JSON downloads. Release explainers cover what changed in a new CPI or labour force release, using the source's own breakdown. A release calendar lists the next dates, each taken from a release the site holds.\n\nThe rule the site is built around: a figure that cannot be traced to a held release is not shown. A check in the build enforces it, and withheld figures are recorded with the reason. Corrections go on a public log.\n\nData is entered by hand from releases I download. An automated updater and a PostgreSQL migration were both built and tested, then paused: the site makes no automated requests to Stats SA, and production reads JSON files at build time. CI runs the type-check, lint, more than 1,100 automated tests, dataset validation and a full build on every pull request.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Recharts", "Python", "Vitest", "Vercel"],
     github: "https://github.com/ubayd-hattas/SA_DataHub",
     live: "https://sadatahub.tech",
@@ -98,30 +98,29 @@ export const projects: Project[] = [
       "Make South Africa's official statistics readable by students, journalists, teachers and residents, with every figure traceable to its source.",
     features: [
       "213 municipality profiles: Census 2011 and 2022 side by side, plus 2026 local election results",
-      "32 data series, each with its own page, citation, CSV and JSON",
+      "42 data series, each with its own page, citation, CSV and JSON",
+      "Monthly petrol, diesel and paraffin prices from January 2022, from the department's price schedules",
       "Release explainers for CPI and the Quarterly Labour Force Survey",
       "Release calendar with an .ics feed",
       "Build fails if a displayed figure has no source, release date or checked date",
       "Public corrections log",
       "Header search across places, statistics, answers and explainers",
       "Money value calculator (CPI from 1980) and a compare tool",
-      "CI: type-check, lint, 540 unit tests, dataset validation and a full build",
+      "CI: type-check, lint, more than 1,100 automated tests, dataset validation and a full build",
     ],
     metrics: [
       { label: "Status",         value: "Live since May 2026"   },
       { label: "Municipalities", value: "213 profiles"          },
-      { label: "Data series",    value: "32, with CSV and JSON" },
-      { label: "Tests",          value: "540 unit tests in CI"  },
+      { label: "Data series",    value: "42 series, CSV and JSON" },
+      { label: "Tests",          value: "1,100+ tests in CI"   },
     ],
     screenshots: [
-      { src: "/screenshots/home.png",        alt: "SA Data Hub homepage by Ubayd Hattas",   label: "Homepage"         },
-      { src: "/screenshots/dashboard.png",   alt: "SA Data Hub interactive dashboard by Ubayd Hattas",   label: "Dashboard"        },
-      { src: "/screenshots/provinces.png",   alt: "SA Data Hub Province Explorer by Ubayd Hattas",       label: "Province Explorer" },
-      { src: "/screenshots/insights.png",    alt: "SA Data Hub Insights Hub by Ubayd Hattas",            label: "Insights Hub"     },
-      { src: "/screenshots/methodology.png", alt: "SA Data Hub methodology page by Ubayd Hattas",        label: "Methodology"      },
+      { src: "/screenshots/sa-data-hub/home.png",         alt: "SA Data Hub homepage with the latest inflation, unemployment, GDP, repo rate and fuel figures", label: "Homepage" },
+      { src: "/screenshots/sa-data-hub/municipality.png", alt: "SA Data Hub profile of the City of Cape Town with Census 2011 and 2022 population", label: "Municipality profile" },
+      { src: "/screenshots/sa-data-hub/explainer.png",    alt: "SA Data Hub explainer for the September 2026 inflation release, with its sources listed", label: "Release explainer" },
     ],
     dateAdded: "2026-06-13",
-    lastUpdated: "2026-11-10",
+    lastUpdated: "2026-12-22",
     seo: {
       title: "SA Data Hub: South Africa's Official Statistics, Traced to Source",
       description:
@@ -171,7 +170,7 @@ export const projects: Project[] = [
     longDesc:
       "Hack4Dev Data Science Hackathon. Domain adaptation under a real city shift: feature engineering from satellite time series, class-balanced Random Forests, CORAL alignment, few-shot transfer, and a spatial adjacency audit that stress-tested whether our own evaluation was inflating few-shot gains.",
     fullDesc:
-      "The task was to estimate which of four construction-age groups dominates a 30 m satellite patch, using roughly forty years of Landsat spectral reflectance. Models were trained primarily on Madrid and had to generalise to Amsterdam (a city never seen in training), creating a classic domain-adaptation problem scored on macro-F1.\n\nWe engineered about 108 per-pixel features: multi-period band statistics, spectral indices, the size and timing of major spectral change, and neighbourhood feature averages. Stage 1 was a class-balanced Random Forest (500 trees). For zero-shot transfer we used class-conditional CORAL, aligning each Madrid age group to the covariance of Amsterdam pixels the model assigned to that group over two rounds, with no Amsterdam labels. With a few local labels we added budget-scaled feature whitening, a small local forest, probability blending with Stage 1, and inverse-distance neighbour smoothing.\n\nMadrid in-city 5x5 CV macro-F1 reached 0.664 ± 0.004. Raw Amsterdam zero-shot scored 0.358; pooled CORAL 0.578; class-conditional CORAL 0.651, roughly 0.36 to 0.65 macro-F1 with zero Amsterdam labels. Few-shot rose from 0.662 ± 0.003 at 5 labels/class to 0.737 ± 0.005 at 200.\n\nWe also audited spatial adjacency in the few-shot protocol. Under the organisers' random split, roughly 80% of support pixels had an immediate map neighbour in the query set; a spatial-block re-run showed that about half the few-shot lift at higher budgets was proximity rather than labels. The zero-shot result uses no labels, has no adjacency issue, and remains the strongest transferable number. Treating the few-shot curve as an upper bound was a deliberate evaluation stress test, not a footnote.\n\nTeam and attribution: this was a team entry. Every score on this page comes from the israel-transfer-pipeline branch of the repository, which teammate Israel Khangala committed and which the GitHub link above points to. The repository's main branch holds an earlier pipeline that scored lower (macro-F1 0.55 to 0.62). All scores are the team's own internal evaluation, not the organisers' leaderboard.",
+      "The task was to estimate which of four construction-age groups dominates a 30 m satellite patch, using roughly forty years of Landsat spectral reflectance. Models were trained primarily on Madrid and had to generalise to Amsterdam (a city never seen in training), creating a classic domain-adaptation problem scored on macro-F1.\n\nWe engineered about 108 per-pixel features: multi-period band statistics, spectral indices, the size and timing of major spectral change, and neighbourhood feature averages. Stage 1 was a class-balanced Random Forest (500 trees). For zero-shot transfer we used class-conditional CORAL, aligning each Madrid age group to the covariance of Amsterdam pixels the model assigned to that group over two rounds, with no Amsterdam labels. With a few local labels we added budget-scaled feature whitening, a small local forest, probability blending with Stage 1, and inverse-distance neighbour smoothing.\n\nMadrid in-city 5x5 CV macro-F1 reached 0.664 ± 0.004. Raw Amsterdam zero-shot scored 0.358; pooled CORAL 0.578; class-conditional CORAL 0.651, roughly 0.36 to 0.65 macro-F1 with zero Amsterdam labels. Few-shot rose from 0.662 ± 0.003 at 5 labels/class to 0.737 ± 0.005 at 200.\n\nWe also audited spatial adjacency in the few-shot protocol. Under the organisers' random split, roughly 80% of support pixels had an immediate map neighbour in the query set; a spatial-block re-run showed that about half the few-shot lift at higher budgets was proximity rather than labels. The zero-shot result uses no labels, has no adjacency issue, and remains the strongest transferable number. Treating the few-shot curve as an upper bound was a deliberate evaluation stress test, not a footnote.\n\nTeam and attribution: this was a team entry. Every score on this page comes from the israel-transfer-pipeline branch of the repository, which teammate Israel Sadiki committed and which the GitHub link above points to. The repository's main branch holds an earlier pipeline that scored lower (macro-F1 0.55 to 0.62). All scores are the team's own internal evaluation, not the organisers' leaderboard.",
     tags: [
       "Python",
       "Machine Learning",
@@ -243,11 +242,11 @@ export const projects: Project[] = [
       },
     ],
     dateAdded: "2026-09-13",
-    lastUpdated: "2026-09-13",
+    lastUpdated: "2026-12-22",
     seo: {
       title: "Cross-City Building Age Classification: Madrid to Amsterdam Transfer Learning",
       description:
-        "Domain adaptation for Landsat building-age classification: class-conditional CORAL lifts Amsterdam zero-shot macro-F1 from 0.36 to 0.65. Hack4Dev team project with Israel Khangala.",
+        "Domain adaptation for Landsat building-age classification: class-conditional CORAL lifts Amsterdam zero-shot macro-F1 from 0.36 to 0.65. Hack4Dev team project with Israel Sadiki.",
       ogImage: "/pics/Building_Age_Classification.png",
     },
   },
@@ -347,7 +346,7 @@ export const projects: Project[] = [
       { src: "/screenshots/afriguard/team-group.png",         alt: "AfriGuard team photo including Ubayd Hattas",             label: "Team AfriGuard"          },
     ],
     dateAdded: "2026-06-24",
-    lastUpdated: "2026-09-13",
+    lastUpdated: "2026-10-25",
     seo: {
       title: "AfriGuard: Multilingual AI Safety Benchmark for South African Languages",
       description:
