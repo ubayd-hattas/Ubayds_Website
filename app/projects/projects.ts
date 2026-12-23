@@ -122,7 +122,7 @@ export const projects: Project[] = [
       { src: "/screenshots/sa-data-hub/explainer.png",    alt: "SA Data Hub explainer for the September 2026 inflation release, with its sources listed", label: "Release explainer" },
     ],
     dateAdded: "2026-06-13",
-    lastUpdated: "2026-12-22",
+    lastUpdated: "2026-12-23",
     seo: {
       title: "SA Data Hub: South Africa's Official Statistics, Traced to Source",
       description:
