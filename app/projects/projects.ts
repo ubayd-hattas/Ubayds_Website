@@ -80,11 +80,11 @@ export const projects: Project[] = [
     slug: "sa-data-hub",
     title: "SA Data Hub",
     description:
-      "South Africa's official statistics in plain English, with every figure traced to the release it came from. Census 2011 and 2022 for all 213 municipalities, the 2026 local election results, release explainers and open CSV and JSON for every series.",
+      "South Africa's official statistics in plain English, with every figure traced to the release it came from. Census 2011 and 2022 for all 213 municipalities, the 2026 local election results, an interactive municipality map, release explainers and open CSV and JSON for every series.",
     longDesc:
       "Live at sadatahub.tech since May 2026. Figures come from Stats SA, the Reserve Bank, SAPS, the Department of Basic Education, the IEC and the fuel price schedules of the Department of Mineral and Petroleum Resources. The build fails if a displayed figure is missing its source, release date or checked date, and corrections are logged publicly.",
     fullDesc:
-      "SA Data Hub explains South Africa's official numbers where people live. Each of the 213 municipalities has a profile with Census 2011 and 2022 on the same boundaries, the 2026 local election results, and comparisons with its province and similar places. Municipality pages bring most of the site's search traffic.\n\nEvery statistic links to a series page with all its values, a citation, and CSV and JSON downloads. Release explainers cover what changed in a new CPI or labour force release, using the source's own breakdown. A release calendar lists the next dates, each taken from a release the site holds.\n\nThe rule the site is built around: a figure that cannot be traced to a held release is not shown. A check in the build enforces it, and withheld figures are recorded with the reason. Corrections go on a public log.\n\nData is entered by hand from releases I download. An automated updater and a PostgreSQL migration were both built and tested, then paused: the site makes no automated requests to Stats SA, and production reads JSON files at build time. CI runs the type-check, lint, more than 1,100 automated tests, dataset validation and a full build on every pull request.",
+      "SA Data Hub explains South Africa's official numbers where people live. Each of the 213 municipalities has a profile with Census 2011 and 2022 on the same boundaries, the 2026 local election results, and comparisons with its province and similar places. Municipality pages bring most of the site's search traffic.\n\nThe map at sadatahub.tech/map colours the same 213 places by any of ten measures. It is a plain SVG with no map library, works by keyboard and search, and has a full table underneath. Boundaries: Municipal Demarcation Board (producer and custodian), simplified by SA Data Hub, not the MDB's original.\n\nEvery statistic links to a series page with all its values, a citation, and CSV and JSON downloads. Release explainers cover what changed in a new CPI or labour force release, using the source's own breakdown. A release calendar lists the next dates, each taken from a release the site holds.\n\nThe rule the site is built around: a figure that cannot be traced to a held release is not shown. A check in the build enforces it, and withheld figures are recorded with the reason. Corrections go on a public log.\n\nData is entered by hand from releases I download. An automated updater and a PostgreSQL migration were both built and tested, then paused: the site makes no automated requests to Stats SA, and production reads JSON files at build time. CI runs the type-check, lint, more than 1,100 automated tests, dataset validation and a full build on every pull request.",
     tags: ["Next.js", "TypeScript", "Tailwind CSS", "Recharts", "Python", "Vitest", "Vercel"],
     github: "https://github.com/ubayd-hattas/SA_DataHub",
     live: "https://sadatahub.tech",
@@ -98,6 +98,7 @@ export const projects: Project[] = [
       "Make South Africa's official statistics readable by students, journalists, teachers and residents, with every figure traceable to its source.",
     features: [
       "213 municipality profiles: Census 2011 and 2022 side by side, plus 2026 local election results",
+      "Interactive map of all 213 municipalities: eight Census 2022 measures, turnout and the party with the most list votes in the 2026 local election, plus a short daily game",
       "42 data series, each with its own page, citation, CSV and JSON",
       "Monthly petrol, diesel and paraffin prices from January 2022, from the department's price schedules",
       "Release explainers for CPI and the Quarterly Labour Force Survey",
@@ -116,11 +117,12 @@ export const projects: Project[] = [
     ],
     screenshots: [
       { src: "/screenshots/sa-data-hub/home.png",         alt: "SA Data Hub homepage with the latest inflation, unemployment, GDP, repo rate and fuel figures", label: "Homepage" },
+      { src: "/screenshots/sa-data-hub/map.png",          alt: "SA Data Hub map of South Africa's 213 municipalities coloured by the share of households in a formal dwelling.", label: "Municipality map (boundaries: MDB, simplified)" },
       { src: "/screenshots/sa-data-hub/municipality.png", alt: "SA Data Hub profile of the City of Cape Town with Census 2011 and 2022 population", label: "Municipality profile" },
       { src: "/screenshots/sa-data-hub/explainer.png",    alt: "SA Data Hub explainer for the September 2026 inflation release, with its sources listed", label: "Release explainer" },
     ],
     dateAdded: "2026-06-13",
-    lastUpdated: "2026-12-22",
+    lastUpdated: "2026-12-23",
     seo: {
       title: "SA Data Hub: South Africa's Official Statistics, Traced to Source",
       description:
