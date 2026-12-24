@@ -401,7 +401,7 @@ export default function ProjectPageClient({ project }: { project: Project }) {
           {/* ── Body content ── */}
           <div className="grid md:grid-cols-3 gap-10">
             {/* Left: main content */}
-            <div className="md:col-span-2 space-y-10">
+            <div className="min-w-0 md:col-span-2 space-y-10">
 
               {/* Long description */}
               {project.longDesc && (
