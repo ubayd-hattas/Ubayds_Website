@@ -168,13 +168,13 @@ export const projects: Project[] = [
     ],
     metrics: [
       { label: "Coverage",        value: "4,468 wards" },
-      { label: "Difference",      value: "18.0% median difference from Stats SA" },
       { label: "Interval check",  value: "90% intervals held Stats SA's figure in 90.9% of wards" },
       { label: "Interval width",  value: "Wide: the median is as wide as the estimate" },
       { label: "Type",            value: "Independent project" },
+      { label: "Difference",      value: "18.0% median difference from Stats SA" },
     ],
     screenshots: [
-      { src: "/screenshots/ward-population/map.png", alt: "Map of South Africa's wards shaded by the model estimate of 2022 population density, with ward search beside it and the Municipal Demarcation Board boundary credit below", label: "Ward map, model estimates (boundaries: MDB, simplified)" },
+      { src: "/screenshots/ward-population/map.png", alt: "Map of South Africa's wards shaded by the model estimate of 2022 population density, with the colour key and the Municipal Demarcation Board boundary credit below", label: "Ward map, model estimates (boundaries: MDB, simplified)" },
     ],
     dateAdded: "2026-12-24",
     seo: {
